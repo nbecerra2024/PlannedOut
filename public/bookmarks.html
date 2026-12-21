@@ -1,0 +1,33 @@
+<html>
+    <head>
+        <title>Bookmarks</title>
+        <link rel="stylesheet" href="style.css">
+        <!-- one out of the 2 required libraries, day.js for the event dates formatting-->
+        <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+        <script src="bookmarks.js" defer></script>
+        <script src="saved.js" defer></script>
+    </head>
+
+    <body>
+        <nav id="mainNavigation"> <!-- same nav bar as other pages-->
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="help.html"> Help</a></li>
+                <li><a href="bookmarks.html">Bookmarks </a></li>
+            </ul>
+        </nav>
+        <header id="bookmarkHeader">
+            <h1>These Are Your Bookmarked Events</h1>
+            <p>Keep track of all events you're interested in!</p>
+        </header>
+
+        <section id="savedSection">
+            <h2>Your Saved Events!</h2>
+            <p id="savedStatus"> </p> <!-- placeholder area for status info to generate-->
+            <div id="savedResults"></div> <!-- placeholder for the generated bookmark event cards-->
+        </section>
+   
+    </body>
+
+</html>

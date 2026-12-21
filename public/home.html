@@ -1,0 +1,97 @@
+<html> 
+    <head>
+        <title>PlannedOut Homepage</title>
+        <link rel="stylesheet" href="style.css">
+        <!-- one out of the 2 required libraries, day.js for the event dates formatting-->
+        <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+        <!-- second required library, im using chart.js for graph visuals-->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="bookmarks.js" defer></script>
+        <script src="home.js" defer></script>
+        
+    </head>
+
+    <body>
+         <nav id="mainNavigation">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="help.html"> Help</a></li>
+                <li><a href="bookmarks.html">Bookmarked Events </a></li>
+            </ul>
+        </nav>
+        <header id="homeHeader">
+                <h1>Discover. Plan. Go.</h1>
+                <p> Interested in finding new events, exploring new experiences, and planning a new outing? We're here to help you!</p>
+        </header>
+
+    <!-- form for the entire homepage section for the users to search for the events -->
+    <form id="eventSearchForm" onsubmit="searchEvents(); return false;">
+        <!-- Section 1: User selects the event category-->
+        <section id="categorySection">
+            <h3>First, Choose What Interests You!</h3>
+            <p> Select a category to explore potential events!</p>
+        
+            <!-- radio buttons- set up the event category requirement value for the endpoint -->
+            <div class="categoryCards">
+                <label class="categoryCard">
+                    <input type="radio" name="category" value="all">
+                    Surprise Me!
+                </label>
+                <label class="categoryCard">
+                    <input type="radio" name="category" value="live_music">
+                    Live Music!
+                </label>
+                <label class="categoryCard">
+                    <input type="radio" name="category" value="festival">
+                    Festivals!
+                </label>
+                <label class="categoryCard">
+                    <input type="radio" name="category" value="film_screening">
+                    Film Screenings!
+                </label>
+            </div>
+        </section>
+
+        <!-- For section 2 it has the user fill in the filters for their preferences -->
+        <section id="filteringSection">
+            <h2> Next, Choose What Works Better for You </h2>
+            <p> Customize your search for events and potential plan ideas based on your location and availability! </p>
+
+            <div class="searchFilters">
+                <!-- input text box for location zip code, sets the zip code requirement for the endpoint-->
+                <label for="zip">Enter your ZIP Code: </label>
+                <input type="text" id="zip" name="zip" maxlength="5" required>
+
+                <label for="radius">Distance Radius:</label> <!-- dropddown input for different radius in distance, sets the radius value for the endpoint-->
+                <select id="radius" name="radius">
+                    <option value="5"> 5 miles</option>
+                    <option value="10">10 miles</option>
+                    <option value="25"> 25 miles </option>
+                    <option value="50"> 50 miles</option>
+                </select>
+
+                <!-- date form for the user to put the event availabilty dates, fills in the for the endpoint values for 'to' and 'from' for the start and end dates-->
+                <label for="from">Start Date:</label>
+                <input type="date" id="from" name="from" required> 
+                <label for="to"> End Date:</label>
+                <input type="date" id="to" name="to" required>
+            </div>
+
+            <button type="submit">Discover Events</button>
+
+            </section>
+
+            <!-- final section, will show the results from the Suumer API event responses -->
+            <section id="resultsSection">
+                <h2> Finally, Explore Your Options! </h2>
+                <p id="searchStatus">Start a search to discover nearby events!</p>
+                <div id="eventChartSection">
+                    <canvas id="eventChart"></canvas>  <!-- placehodler for where the event distrubution chart will be shown-->
+                </div>
+                <div id="eventResults"></div> <!-- placehodler for where the event cards will be shown-->
+        </section>
+        </form>
+
+    </body>
+</html>
